@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Kural — Voices & Perceptions</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="The Kural is a platform for sociological writing that travels beyond academic spaces — bringing knowledge into the commons. Submit field observations, essays, and photographs." />
+  <meta name="keywords" content="sociology, field observations, criticulture, living sociology lab, academic writing, India" />
+  <meta name="author" content="Living Sociology Lab" />
+  <link rel="canonical" href="https://thekural.in/" />
+
+  <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thekural.in/" />
+  <meta property="og:title" content="The Kural — Voices & Perceptions" />
+  <meta property="og:description" content="A platform for sociological writing that travels beyond academic spaces. Submit observations, essays, and photographs to the Living Archive." />
+  <meta property="og:image" content="https://thekural.in/og-cover.png" />
+  <meta property="og:site_name" content="The Kural" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@livingsoclab" />
+  <meta name="twitter:title" content="The Kural — Voices & Perceptions" />
+  <meta name="twitter:description" content="A platform for sociological writing that travels beyond academic spaces." />
+  <meta name="twitter:image" content="https://thekural.in/og-cover.png" />
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    // Replace 'YOUR_PUBLIC_KEY' with your EmailJS public key
+    // Get it from: https://dashboard.emailjs.com/admin/account
+    (function(){ emailjs.init({ publicKey: 'YOUR_PUBLIC_KEY' }); })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --w: #ffffff; --off: #f8f6f2; --ink: #1c1c1c; --mid: #555;
+      --light: #888; --rule: #d8d3cc; --gold: #b8860b; --gold-h: #9a7009;
+      --red: #c0392b; --nt: 36px; --nm: 64px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Libre Franklin',sans-serif;background:var(--w);color:var(--ink);overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:inherit}
+
+    /* TOP BAR */
+    #topbar{height:var(--nt);background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:fixed;top:0;left:0;right:0;z-index:200}
+    .tb-left{display:flex;gap:20px}
+    .tb-left a,.tb-btn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:500;transition:color .2s;background:none;border:none;padding:0}
+    .tb-left a:hover,.tb-btn:hover{color:var(--gold)}
+    .tb-right{font-size:11px;letter-spacing:.05em;color:rgba(255,255,255,.35)}
+
+    /* MASTHEAD */
+    #mast{position:fixed;top:var(--nt);left:0;right:0;z-index:190;height:var(--nm);background:var(--w);border-bottom:2px solid var(--ink);display:flex;align-items:center;padding:0 32px;gap:20px;transition:box-shadow .3s}
+    #mast.sh{box-shadow:0 2px 12px rgba(0,0,0,.1)}
+    .mast-logo{display:flex;align-items:center;cursor:pointer}
+    .logo-text{font-family:'EB Garamond',serif;font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+    .footer-logo-text{font-family:'EB Garamond',serif;font-size:22px;font-weight:700;color:#fff;display:block;margin-bottom:14px}
+    .mast-div{width:1px;height:28px;background:var(--rule);flex-shrink:0}
+    .mast-tag{font-family:'EB Garamond',serif;font-size:13px;font-style:italic;color:var(--mid);flex-shrink:0}
+    .mast-nav{display:flex;align-items:center;gap:0;margin-left:auto}
+    .mast-nav a,.mast-nav .nav-btn{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;height:var(--nm);display:flex;align-items:center;color:var(--ink);border-bottom:3px solid transparent;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none}
+    .mast-nav a:hover,.mast-nav .nav-btn:hover{color:var(--gold);border-bottom-color:var(--gold)}
+    .mast-nav a.active,.mast-nav .nav-btn.active{border-bottom-color:var(--ink)}
+    .mast-nav .ncta{background:var(--ink);color:#fff;padding:9px 18px;height:auto;border-bottom:none!important;margin-left:14px;font-size:11px;letter-spacing:.08em;transition:background .2s}
+    .mast-nav .ncta:hover{background:var(--gold);border-bottom-color:transparent!important;color:#fff}
+    .hbg{display:none;background:none;border:none;padding:4px;margin-left:auto}
+    .hbg span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+
+    /* PAGES */
+    .page{display:none;padding-top:calc(var(--nt) + var(--nm));min-height:100vh}
+    .page.active{display:block}
+
+    /* HERO */
+    .hero{position:relative;height:calc(100vh - var(--nt) - var(--nm));min-height:500px;max-height:800px;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg, #1a1208 0%, #2c1f0a 30%, #1c1c1c 65%, #0d0d0d 100%)}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.42) 45%,rgba(0,0,0,.12) 100%)}
+    .hero-body{position:absolute;bottom:0;left:0;right:0;padding:0 56px 52px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+    .hero-text{max-width:640px}
+    .hero-kick{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;border-left:3px solid var(--gold);padding-left:10px}
+    .hero-title{font-family:'EB Garamond',serif;font-size:clamp(36px,5.5vw,68px);font-weight:700;line-height:1.06;color:#fff;margin-bottom:18px}
+    .hero-title em{font-style:italic;color:#e8c96a}
+    .hero-desc{font-size:15.5px;line-height:1.75;color:rgba(255,255,255,.76);max-width:520px;margin-bottom:28px}
+    .hero-acts{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-stats{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:24px 28px;min-width:190px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+    .hs-n{font-family:'EB Garamond',serif;font-size:38px;font-weight:700;color:var(--gold);line-height:1;text-align:center}
+    .hs-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);text-align:center;margin-top:3px}
+    .hs-sep{height:1px;background:rgba(255,255,255,.12)}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:11px 26px;font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:none;transition:all .22s;font-family:inherit;cursor:pointer}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-gold:hover{background:var(--gold-h)}
+    .btn-wo{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+    .btn-wo:hover{border-color:var(--gold);color:var(--gold)}
+    .btn-ink{background:var(--ink);color:#fff}
+    .btn-ink:hover{background:#333}
+    .btn-od{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+    .btn-od:hover{background:var(--ink);color:#fff}
+    .btn-w{background:#fff;color:var(--gold)}
+    .btn-w:hover{background:#f5f0e0}
+
+    /* LAYOUT */
+    .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+    .wrap-sm{max-width:820px;margin:0 auto;padding:0 40px}
+    .sec{padding:64px 0}
+    .sec-alt{background:var(--off)}
+    .sec-dark{background:var(--ink);color:#fff}
+    .sec-kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:8px}
+    .sec-title{font-family:'EB Garamond',serif;font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.15;margin-bottom:10px}
+    .sec-sub{font-size:15px;line-height:1.75;color:var(--mid);max-width:580px}
+    .rule{width:36px;height:2px;background:var(--gold);margin:14px 0}
+
+    /* EDITORIAL GRID */
+    .ed-grid{border-top:2px solid var(--ink)}
+    .ed-grid-3{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto}
+    .ed-feat{grid-row:1/3;border-right:1px solid var(--rule);padding:28px 28px 28px 0}
+    .ed-feat-img{width:100%;aspect-ratio:16/9;overflow:hidden;margin-bottom:18px}
+    .ed-feat-img-in{width:100%;height:100%;background:linear-gradient(135deg,#2c1f0a 0%,#1c1c1c 100%);filter:brightness(.82);transition:transform .4s}
+    .ed-feat:hover .ed-feat-img-in{transform:scale(1.02)}
+    .ed-side{padding:20px 0 20px 28px}
+    .ed-side+.ed-side{border-top:1px solid var(--rule)}
+    .ec-cat{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:7px}
+    .ec-title{font-family:'EB Garamond',serif;font-size:20px;font-weight:700;line-height:1.25;margin-bottom:8px;color:var(--ink);transition:color .2s;cursor:pointer}
+    .ec-title:hover,.ec-title-lg:hover{color:var(--gold)}
+    .ec-title-lg{font-family:'EB Garamond',serif;font-size:28px;font-weight:700;line-height:1.2;margin-bottom:10px;cursor:pointer;color:var(--ink);transition:color .2s}
+    .ec-ex{font-size:14px;line-height:1.7;color:var(--mid);margin-bottom:12px}
+    .ec-meta{font-size:11.5px;color:var(--light);display:flex;gap:12px;flex-wrap:wrap}
+    .ed-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+    .erc{padding:24px;border-right:1px solid var(--rule)}
+    .erc:last-child{border-right:none}
+
+    /* CTA BAND */
+    .cta-band{background:var(--gold);padding:40px 0}
+    .cta-band-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .cta-band h3{font-family:'EB Garamond',serif;font-size:26px;font-weight:700;color:#fff}
+    .cta-band p{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
+
+    /* STEPS */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:40px}
+    .step{padding:36px 32px;border-right:1px solid var(--rule);position:relative}
+    .step:last-child{border-right:none}
+    .step-n{font-family:'EB Garamond',serif;font-size:64px;font-weight:800;color:var(--gold);opacity:.16;line-height:1;position:absolute;top:20px;right:24px}
+    .step h3{font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px}
+    .step p{font-size:14px;line-height:1.75;color:var(--mid)}
+    .step-lnk{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:1px;transition:color .2s}
+    .step-lnk:hover{color:var(--gold-h)}
+
+    /* CONSTELLATION */
+    .c-wrap{position:relative;background:var(--ink);padding:52px 40px;overflow:hidden}
+    #cc1,#cc2{position:absolute;inset:0;opacity:.4;pointer-events:none}
+    .c-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07)}
+    .c-card{background:var(--ink);padding:28px 26px;border:1px solid rgba(255,255,255,.05);transition:background .2s}
+    .c-card:hover{background:#252525}
+    .c-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:700}
+    .c-card h4{font-family:'EB Garamond',serif;font-size:17px;color:#fff;line-height:1.35;margin-bottom:8px}
+    .c-card p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
+    .c-loc{margin-top:14px;font-size:11.5px;color:rgba(184,134,11,.7)}
+
+    /* STREAMS */
+    .streams{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+    .stream{padding:36px 32px;border-right:1px solid var(--rule)}
+    .stream:last-child{border-right:none}
+    .stream-icon{font-size:28px;margin-bottom:14px}
+    .stream h3{font-family:'EB Garamond',serif;font-size:21px;font-weight:700;margin-bottom:6px}
+    .stream-sub{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+    .stream p{font-size:14px;line-height:1.75;color:var(--mid)}
+    .stream-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;line-height:1.85;color:var(--mid)}
+    .stream-meta strong{color:var(--ink)}
+    .badge{display:inline-block;padding:2px 9px;font-size:10.5px;font-weight:700;letter-spacing:.06em;margin-top:12px}
+    .bo{background:#e8f5e9;color:#2e7d32}
+    .br{background:#fff3e0;color:#bf360c}
+
+    /* GL TABLE */
+    .gl-table{width:100%;border-collapse:collapse;margin-top:24px}
+    .gl-table tr{border-bottom:1px solid var(--rule)}
+    .gl-table tr:last-child{border-bottom:none}
+    .gl-table td{padding:12px 16px;font-size:14px;vertical-align:top}
+    .gl-table td:first-child{font-weight:600;color:var(--mid);width:170px;white-space:nowrap}
+    .gl-table td:last-child{color:var(--ink);line-height:1.65}
+    .gl-box{border:1px solid var(--rule);background:var(--off);padding:28px 32px;margin-top:28px}
+    .gl-box h4{font-family:'EB Garamond',serif;font-size:18px;font-weight:700}
+
+    /* EXPLORE */
+    .f-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .fb{padding:6px 16px;border:1.5px solid var(--rule);background:transparent;font-size:12.5px;font-weight:500;color:var(--mid);transition:all .2s;font-family:inherit}
+    .fb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .fb:hover:not(.on){border-color:var(--gold);color:var(--gold)}
+    .sbar{display:flex;max-width:480px;margin-bottom:28px}
+    .sbar input{flex:1;padding:11px 16px;border:1.5px solid var(--rule);border-right:none;font-size:14px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+    .sbar input:focus{border-color:var(--gold)}
+    .sbar button{padding:11px 20px;background:var(--ink);color:#fff;border:none;font-size:13px;transition:background .2s}
+    .sbar button:hover{background:var(--gold)}
+
+    /* THINKERS */
+    .tgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+    .thinker{padding:32px 28px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+    .thinker:nth-child(3n){border-right:none}
+    .ty{font-size:11.5px;color:var(--light);margin-bottom:6px;letter-spacing:.05em}
+    .thinker h3{font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px}
+    .thinker blockquote{font-family:'EB Garamond',serif;font-style:italic;font-size:15px;line-height:1.6;color:var(--mid);border-left:2px solid var(--gold);padding-left:14px;margin-bottom:12px}
+    .twhy{font-size:13px;color:var(--mid);line-height:1.6}
+    .twhy b{color:var(--red)}
+    .ttag{display:inline-block;margin-top:12px;padding:3px 9px;background:var(--gold);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+    /* ACCORDION */
+    .acc{border-top:2px solid var(--ink);margin-top:32px}
+    .ai{border-bottom:1px solid var(--rule)}
+    .ah{padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+    .ah:hover .at{color:var(--gold)}
+    .ar{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px}
+    .at{font-family:'EB Garamond',serif;font-size:20px;font-weight:700;transition:color .2s}
+    .as2{font-size:13px;color:var(--light);margin-top:2px}
+    .apl{font-size:22px;color:var(--gold);flex-shrink:0;transition:transform .3s;font-weight:300}
+    .ai.open .apl{transform:rotate(45deg)}
+    .ab{display:none;padding-bottom:28px}
+    .ai.open .ab{display:block}
+    .ab p{font-size:15px;line-height:1.85;color:var(--mid);margin-bottom:14px}
+    .ab p:last-child{margin-bottom:0}
+    .ab strong{color:var(--ink);font-weight:600}
+    .ab em{font-family:'EB Garamond',serif;font-style:italic;font-size:16px;color:var(--ink)}
+    .plist{list-style:none;margin-top:14px}
+    .plist li{padding:11px 16px;background:var(--off);border-left:3px solid var(--gold);margin-bottom:7px;font-size:14px;color:var(--ink);line-height:1.55;cursor:pointer;transition:background .2s}
+    .plist li:hover{background:#f0ead8}
+
+    /* TWO/THREE COL */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+    .tcol{padding:32px 28px;border-right:1px solid var(--rule)}
+    .tcol:last-child{border-right:none}
+    .tcol h3{font-family:'EB Garamond',serif;font-size:20px;font-weight:700;margin-bottom:10px}
+    .tcol p{font-size:14px;line-height:1.75;color:var(--mid)}
+
+    /* SOCIAL */
+    .soc-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:40px}
+    .sc{padding:28px 24px;border-right:1px solid var(--rule);transition:background .2s;display:block;color:inherit}
+    .sc:last-child{border-right:none}
+    .sc:hover{background:var(--off)}
+    .sc-icon{font-size:20px;margin-bottom:10px}
+    .sc-name{font-size:15px;font-weight:600;margin-bottom:3px}
+    .sc-handle{font-size:13px;color:var(--light)}
+
+    /* FORMS */
+    .fwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;border-top:2px solid var(--ink);padding-top:40px}
+    .fcol{display:flex;flex-direction:column;gap:16px}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fg label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+    .fg input,.fg textarea{padding:11px 14px;border:1.5px solid var(--rule);font-size:14px;font-family:inherit;outline:none;background:#fff;color:var(--ink);transition:border-color .2s;resize:vertical}
+    .fg input:focus,.fg textarea:focus{border-color:var(--gold)}
+    .caside h3{font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:12px}
+    .caside p{font-size:14.5px;line-height:1.75;color:var(--mid);margin-bottom:18px}
+    .cemail{font-size:16px;font-weight:600;color:var(--gold);border-bottom:1px solid var(--gold)}
+
+    /* PULL QUOTE */
+    .pq{border-left:4px solid var(--gold);padding:20px 28px;margin:28px 0;background:var(--off)}
+    .pq blockquote{font-family:'EB Garamond',serif;font-size:clamp(18px,2.2vw,24px);font-style:italic;line-height:1.5;color:var(--ink)}
+    .pq cite{display:block;margin-top:10px;font-size:13px;color:var(--light);font-style:normal}
+
+    /* CONTRIB TABS */
+    .ctabs{display:flex;border-bottom:2px solid var(--rule);margin-bottom:36px}
+    .ctab{padding:13px 22px;font-size:13px;font-weight:600;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s}
+    .ctab.on{color:var(--ink);border-bottom-color:var(--gold)}
+    .ctab:hover:not(.on){color:var(--ink)}
+    .cpanel{display:none}
+    .cpanel.on{display:block}
+
+    /* LOGIN MODAL */
+    .ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center}
+    .ov.open{display:flex}
+    .modal{background:#fff;width:420px;max-width:92vw;padding:44px 40px;position:relative;border-top:4px solid var(--gold)}
+    .mx{position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;color:var(--light);transition:color .2s}
+    .mx:hover{color:var(--ink)}
+    .modal h2{font-family:'EB Garamond',serif;font-size:26px;font-weight:700;margin-bottom:4px}
+    .msub{font-size:13px;color:var(--light);margin-bottom:26px}
+    .lerr{background:#fdecea;color:#b71c1c;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+    .lok{background:#e8f5e9;color:#1b5e20;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+    .mfoot{margin-top:14px;font-size:12.5px;color:var(--light);text-align:center}
+    .mfoot a{color:var(--gold)}
+
+    /* FOOTER */
+    footer{background:var(--ink);color:#fff;padding:56px 0 24px}
+    .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .fbrand p{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.4);max-width:240px}
+    .fcol2 h5{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+    .fcol2 a{display:block;font-size:13.5px;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .2s;cursor:pointer}
+    .fcol2 a:hover{color:var(--gold)}
+    .fbot{padding-top:20px;display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.28)}
+
+    /* RESPONSIVE */
+    @media(max-width:960px){
+      .mast-nav{display:none;flex-direction:column;padding:12px 20px;gap:0;position:absolute;top:calc(var(--nt) + var(--nm));left:0;right:0;background:#fff;border-bottom:2px solid var(--ink);z-index:180}
+      .mast-nav.open{display:flex}
+      .mast-nav a{height:auto;padding:12px 0;border-bottom:1px solid var(--rule)!important;border-right:none}
+      .mast-nav .ncta{margin-left:0;margin-top:8px;text-align:center}
+      .hbg{display:block}
+      .hero-body{padding:0 24px 36px;flex-direction:column;gap:16px}
+      .hero-stats{display:none}
+      .ed-grid-3{grid-template-columns:1fr}
+      .ed-feat{grid-row:auto;border-right:none;border-bottom:1px solid var(--rule);padding:24px 0}
+      .ed-side{padding:20px 0;border-left:none}
+      .ed-row,.steps,.streams,.tgrid,.three-col,.c-grid{grid-template-columns:1fr}
+      .erc,.step,.stream,.thinker,.tcol{border-right:none;border-bottom:1px solid var(--rule)}
+      .two-col,.fwrap{grid-template-columns:1fr;gap:36px}
+      .soc-row{grid-template-columns:repeat(2,1fr)}
+      .fgrid{grid-template-columns:1fr 1fr;gap:32px}
+      .wrap,.wrap-sm{padding:0 20px}
+      .cta-band-in{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="tb-left">
+    <button class="tb-btn" onclick="sp('home')">Home</button>
+    <button class="tb-btn" onclick="sp('about')">About</button>
+    <button class="tb-btn" onclick="sp('connect')">Contact</button>
+    <button class="tb-btn" onclick="ol()">Team Login</button>
+  </div>
+  <div class="tb-right">Living Sociology Lab &nbsp;·&nbsp; info@thekural.in</div>
+</div>
+
+<!-- MASTHEAD -->
+<header id="mast">
+  <div class="mast-logo" onclick="sp('home')" role="button" tabindex="0" aria-label="Go to home"><span class="logo-text">The Kural</span></div>
+  <div class="mast-div"></div>
+  <span class="mast-tag">Voices &amp; Perceptions</span>
+  <nav class="mast-nav" id="mnav">
+    <button class="nav-btn" onclick="sp('home')" data-p="home" class="active">Home</button>
+    <button class="nav-btn" onclick="sp('explore')" data-p="explore">Explore</button>
+    <button class="nav-btn" onclick="sp('contribute')" data-p="contribute">Contribute</button>
+    <button class="nav-btn" onclick="sp('discipline')" data-p="discipline">The Discipline</button>
+    <button class="nav-btn" onclick="sp('writing-room')" data-p="writing-room">Writing Room</button>
+    <button class="nav-btn" onclick="sp('about')" data-p="about">About</button>
+    <button class="nav-btn" onclick="sp('connect')" data-p="connect">Connect</button>
+    <button class="nav-btn ncta" onclick="sp('contribute')">Submit Work</button>
+  </nav>
+  <button class="hbg" onclick="tn()" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-body">
+      <div class="hero-text">
+        <span class="hero-kick">Living Sociology Lab · Voices &amp; Perceptions</span>
+        <h1 class="hero-title">Where <em>observation</em><br>becomes scholarship</h1>
+        <p class="hero-desc">The Kural is a platform for writing that travels beyond conference rooms and institutional archives — bringing sociological knowledge into the commons.</p>
+        <div class="hero-acts">
+          <a class="btn btn-gold" onclick="sp('contribute')">Submit Your Work</a>
+          <a class="btn btn-wo" onclick="sp('explore')">Explore the Archive</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-n">47</div><div class="hs-l">Observations</div></div>
+        <div class="hs-sep"></div>
+        <div><div class="hs-n">23</div><div class="hs-l">Contributors</div></div>
+        <div class="hs-sep"></div>
+        <div><div class="hs-n">8</div><div class="hs-l">Insights Published</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL GRID -->
+  <section class="sec">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0">
+        <div><p class="sec-kicker">From the Archive</p><h2 class="sec-title">Arriving From the Field</h2></div>
+        <a class="btn btn-od" onclick="sp('explore')" style="flex-shrink:0;margin-bottom:4px">View All →</a>
+      </div>
+      <div class="ed-grid ed-grid-3">
+        <div class="ed-feat">
+          <div class="ed-feat-img"><div class="ed-feat-img-in"></div></div>
+          <p class="ec-cat">Criticulture · Vernacular Archive</p>
+          <h3 class="ec-title-lg">Informal Economy at the City Margin</h3>
+          <p class="ec-ex">The sabzi mandi operates on a temporal logic that academic economics cannot fully capture — credit flows through caste networks, price is negotiated through relationship, not supply and demand alone.</p>
+          <div class="ec-meta"><span>📍 Delhi, India</span><span>Mar 2026</span></div>
+        </div>
+        <div class="ed-side">
+          <p class="ec-cat">Seeing Society</p>
+          <h3 class="ec-title">The Performativity of the Morning Commute</h3>
+          <p class="ec-ex">On the suburban train, the body becomes an instrument of social navigation. Who stands where, who makes eye contact — all of this encodes a complex social hierarchy.</p>
+          <div class="ec-meta"><span>📍 Mumbai, India</span><span>Feb 2026</span></div>
+        </div>
+        <div class="ed-side">
+          <p class="ec-cat">Analyses &amp; Interventions</p>
+          <h3 class="ec-title">Surveillance and the Domestic Worker</h3>
+          <p class="ec-ex">The proliferation of home CCTV cameras has produced a new form of domestic labour surveillance that reshapes the terms of trust and precarity.</p>
+          <div class="ec-meta"><span>📍 Bengaluru, India</span><span>Jan 2026</span></div>
+        </div>
+      </div>
+      <div class="ed-row">
+        <div class="erc"><p class="ec-cat">Analyses &amp; Interventions</p><h3 class="ec-title">Language as Gatekeeping in Higher Education</h3><p class="ec-ex">English-medium instruction functions as a mechanism of class reproduction that systematically disadvantages first-generation students.</p><div class="ec-meta"><span>📍 Delhi</span><span>Mar 2026</span></div></div>
+        <div class="erc"><p class="ec-cat">Seeing Society</p><h3 class="ec-title">WhatsApp and the Architecture of Intimacy</h3><p class="ec-ex">Family WhatsApp groups produce a new form of mediated obligation — the expectation of presence, the performance of family, carried always in the pocket.</p><div class="ec-meta"><span>📍 Kolkata</span><span>Feb 2026</span></div></div>
+        <div class="erc"><p class="ec-cat">Criticulture</p><h3 class="ec-title">The Queue as Social Fact</h3><p class="ec-ex">The queue at the ration shop follows rules no one has written down but everyone knows. Seniority, gender, and caste all determine position.</p><div class="ec-meta"><span>📍 Lucknow</span><span>Jan 2026</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="wrap cta-band-in">
+      <div>
+        <h3>Seeing Society · Issue 01 · 2026</h3>
+        <p>Call open — Submit up to 3 photographs with 100-word field notes · Theme: <em>Thresholds</em> · Deadline: June 30, 2026</p>
+      </div>
+      <a class="btn btn-w" onclick="sp('contribute')">Submit Photographs →</a>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <p class="sec-kicker">The Process</p>
+      <h2 class="sec-title">From Observation to Understanding</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">Every piece of sociological knowledge starts with someone noticing something. We built this platform to collect those noticings, connect them, and transform them into scholarship that belongs to everyone.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Observe</h3><p>Using structured templates rooted in proven sociological methods — Goffman's interaction rituals, Bourdieu's field theory — you document what you see with rigour and honesty.</p><a class="step-lnk" onclick="sp('discipline')">See observation types →</a></div>
+        <div class="step"><div class="step-n">2</div><h3>Contribute</h3><p>Your observation joins a searchable, growing archive. Reviewed by peers, linked with thematically related submissions from contributors worldwide. Patterns emerge.</p><a class="step-lnk" onclick="sp('contribute')">How peer review works →</a></div>
+        <div class="step"><div class="step-n">3</div><h3>Impact</h3><p>Aggregated observations generate insights, published essays, and policy recommendations. Contributors are credited by name in every derived publication.</p><a class="step-lnk" onclick="sp('explore')">View published insights →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTELLATION -->
+  <section class="sec sec-dark">
+    <div class="wrap">
+      <p class="sec-kicker" style="color:var(--gold)">The Living Archive</p>
+      <h2 class="sec-title" style="color:#fff">The Constellation of Observations</h2>
+      <div class="rule"></div>
+      <p class="sec-sub" style="color:rgba(255,255,255,.5);margin-bottom:32px">Every point of light is a field observation. Every line is a theoretical connection. Together, they form a living map of collective sociological knowledge.</p>
+      <div class="c-wrap">
+        <canvas id="cc1"></canvas>
+        <div class="c-grid">
+          <div class="c-card"><p class="c-tag">Criticulture</p><h4>Informal Economy at the City Margin</h4><p>The sabzi mandi operates on a temporal logic that academic economics cannot fully capture.</p><p class="c-loc">📍 Delhi, India · Mar 2026</p></div>
+          <div class="c-card"><p class="c-tag">Seeing Society</p><h4>WhatsApp and the Architecture of Intimacy</h4><p>Family WhatsApp groups produce a new form of mediated obligation — the expectation of presence.</p><p class="c-loc">📍 Kolkata, India · Feb 2026</p></div>
+          <div class="c-card"><p class="c-tag">Criticulture</p><h4>The Queue as Social Fact</h4><p>The queue at the ration shop follows rules no one has written down but everyone knows.</p><p class="c-loc">📍 Lucknow, India · Jan 2026</p></div>
+        </div>
+      </div>
+      <div style="margin-top:28px"><a class="btn btn-gold" onclick="sp('explore')">Explore the Full Archive →</a></div>
+    </div>
+  </section>
+
+  <!-- WRITING ROOM CTA -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="two-col">
+        <div>
+          <p class="sec-kicker">For New Researchers &amp; Students</p>
+          <h2 class="sec-title">The Writing Room</h2>
+          <div class="rule"></div>
+          <p style="font-size:15px;line-height:1.8;color:var(--mid);margin-bottom:24px">A non-prescriptive, generous guide to thinking and writing sociologically. Built for new researchers and anyone who suspects the world is more legible than they have been taught to believe.</p>
+          <a class="btn btn-ink" onclick="sp('writing-room')">Enter the Writing Room →</a>
+        </div>
+        <div>
+          <div class="pq"><blockquote>"You don't need a PhD to see sociologically. You need a notebook and the permission to take your own observations seriously."</blockquote></div>
+          <div class="pq"><blockquote>"The first wisdom of sociology is this: things are not what they seem."</blockquote><cite>— Peter Berger</cite></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ EXPLORE ═══════════ -->
+<div class="page" id="page-explore">
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-kicker">Archive</p><h1 class="sec-title">Explore the Lab</h1><div class="rule"></div>
+      <p class="sec-sub" style="margin-bottom:36px">Searchable archive of sociological contributions from the field</p>
+      <div class="sbar"><input id="si" type="text" placeholder="Search observations, essays, photos…" onkeydown="if(event.key==='Enter')ds()" /><button onclick="ds()">Search</button></div>
+      <div class="f-row" id="tf"><button class="fb on" onclick="ft(this,'tf')">All</button><button class="fb" onclick="ft(this,'tf')">Field Observations</button><button class="fb" onclick="ft(this,'tf')">Seeing Society</button><button class="fb" onclick="ft(this,'tf')">Analyses</button><button class="fb" onclick="ft(this,'tf')">Criticulture</button></div>
+      <div class="f-row" id="vf" style="margin-bottom:36px"><button class="fb on" onclick="sv('obs',this)">Observations</button><button class="fb" onclick="sv('ins',this)">Published Insights</button><button class="fb" onclick="sv('pho',this)">Photo Albums</button></div>
+      <div id="v-obs">
+        <div class="ed-row" style="border-top:2px solid var(--ink)">
+          <div class="erc"><p class="ec-cat">Criticulture</p><h3 class="ec-title">Informal Economy at the City Margin</h3><p class="ec-ex">The sabzi mandi operates on a temporal logic that academic economics cannot fully capture — credit flows through caste networks, price negotiated through relationship.</p><div class="ec-meta"><span>📍 Delhi, India</span><span>Mar 2026</span></div></div>
+          <div class="erc"><p class="ec-cat">Seeing Society</p><h3 class="ec-title">The Performativity of the Morning Commute</h3><p class="ec-ex">On the suburban train, the body becomes an instrument of social navigation. Who stands where, who makes eye contact, who offers a seat — all of this encodes hierarchy.</p><div class="ec-meta"><span>📍 Mumbai, India</span><span>Feb 2026</span></div></div>
+          <div class="erc"><p class="ec-cat">Analyses &amp; Interventions</p><h3 class="ec-title">Surveillance and the Domestic Worker</h3><p class="ec-ex">The proliferation of home CCTV cameras has produced a new form of domestic labour surveillance that reshapes the terms of trust and precarity.</p><div class="ec-meta"><span>📍 Bengaluru, India</span><span>Jan 2026</span></div></div>
+        </div>
+        <div class="ed-row" style="border-top:1px solid var(--rule)">
+          <div class="erc"><p class="ec-cat">Analyses &amp; Interventions</p><h3 class="ec-title">Language as Gatekeeping in Higher Education</h3><p class="ec-ex">English-medium instruction functions as a mechanism of class reproduction systematically disadvantaging first-generation students.</p><div class="ec-meta"><span>📍 Delhi</span><span>Mar 2026</span></div></div>
+          <div class="erc"><p class="ec-cat">Seeing Society</p><h3 class="ec-title">WhatsApp and the Architecture of Intimacy</h3><p class="ec-ex">Family WhatsApp groups produce a new form of mediated obligation — the performance of family, carried always in the pocket.</p><div class="ec-meta"><span>📍 Kolkata</span><span>Feb 2026</span></div></div>
+          <div class="erc"><p class="ec-cat">Criticulture</p><h3 class="ec-title">The Queue as Social Fact</h3><p class="ec-ex">The queue at the ration shop follows rules no one has written down but everyone knows. Seniority, gender, and caste all determine position.</p><div class="ec-meta"><span>📍 Lucknow</span><span>Jan 2026</span></div></div>
+        </div>
+      </div>
+      <div id="v-ins" style="display:none">
+        <div class="ed-row" style="border-top:2px solid var(--ink)">
+          <div class="erc"><p class="ec-cat">Published Essay</p><h3 class="ec-title">Caste in the Platform Economy</h3><p class="ec-ex">A synthesised analysis of 12 field observations examining how caste identity mediates participation in gig work across three Indian metros.</p><div class="ec-meta"><span>Peer Reviewed</span><span>Feb 2026</span></div></div>
+          <div class="erc"><p class="ec-cat">Policy Brief</p><h3 class="ec-title">Domestic Surveillance and Labour Precarity</h3><p class="ec-ex">Drawing on five contributions, this brief examines CCTV use in domestic spaces and recommends regulatory frameworks for privacy rights.</p><div class="ec-meta"><span>Policy Intervention</span><span>Jan 2026</span></div></div>
+          <div class="erc" style="background:var(--off);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 28px"><div><p style="font-size:13px;color:var(--light);margin-bottom:12px">More insights are published as observations accumulate.</p><a class="btn btn-ink" onclick="sp('contribute')">Contribute Now →</a></div></div>
+        </div>
+      </div>
+      <div id="v-pho" style="display:none">
+        <div style="border-top:2px solid var(--ink);padding-top:32px">
+          <span class="badge bo" style="display:inline-block;margin-bottom:18px">Open for Submissions</span>
+          <h3 style="font-family:'EB Garamond',serif;font-size:28px;font-weight:700;margin-bottom:10px">Seeing Society · Issue 01: "Thresholds"</h3>
+          <p style="font-size:15px;color:var(--mid);max-width:560px;margin-bottom:28px;line-height:1.75">Doorways, borders, checkpoints, moments of passage. Submit up to 3 photographs with 100-word field notes. Deadline: June 30, 2026.</p>
+          <a class="btn btn-gold" onclick="sp('contribute')">Submit Your Photographs →</a>
+        </div>
+      </div>
+      <div style="margin-top:64px">
+        <p class="sec-kicker">Constellation View</p><h2 class="sec-title">A Non-Linear Archive</h2><div class="rule"></div>
+        <p class="sec-sub" style="margin-bottom:32px">Observations connect across themes, time, and experience — forming constellations of meaning rather than linear sequences.</p>
+        <div class="c-wrap">
+          <canvas id="cc2"></canvas>
+          <div class="c-grid">
+            <div class="c-card"><p class="c-tag">Criticulture</p><h4>Informal Economy at the City Margin</h4><p>The sabzi mandi operates on a temporal logic that academic economics cannot fully capture.</p><p class="c-loc">📍 Delhi · Mar 2026</p></div>
+            <div class="c-card"><p class="c-tag">Seeing Society</p><h4>The Performativity of the Morning Commute</h4><p>On the suburban train, the body becomes an instrument of social navigation.</p><p class="c-loc">📍 Mumbai · Feb 2026</p></div>
+            <div class="c-card"><p class="c-tag">Analyses &amp; Interventions</p><h4>Surveillance and the Domestic Worker</h4><p>CCTV cameras have produced a new form of domestic labour surveillance.</p><p class="c-loc">📍 Bengaluru · Jan 2026</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ CONTRIBUTE ═══════════ -->
+<div class="page" id="page-contribute">
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-kicker">Submit Your Work</p><h1 class="sec-title">Contribute to The Kural</h1><div class="rule"></div>
+      <p class="sec-sub" style="margin-bottom:40px">Three distinct streams, three different forms of sociological knowledge. Choose the one that fits your work.</p>
+      <div class="ctabs">
+        <div class="ctab on" onclick="ct(this,'all')">All Streams</div>
+        <div class="ctab" onclick="ct(this,'seeing')">Seeing Society</div>
+        <div class="ctab" onclick="ct(this,'analyses')">Analyses &amp; Interventions</div>
+        <div class="ctab" onclick="ct(this,'criticulture')">Criticulture</div>
+      </div>
+      <div class="cpanel on" id="cp-all">
+        <div class="streams">
+          <div class="stream"><div class="stream-icon">📷</div><h3>Seeing Society</h3><p class="stream-sub">Quarterly Visual Essay</p><p>A curated photographic exploration of social life, published quarterly. Each issue carries a sociological theme. Submit up to 3 photographs accompanied by 100-word field notes.</p><div class="stream-meta"><strong>Word Limit:</strong> 100 words per field note<br><strong>Current Theme:</strong> 'Thresholds' — doorways, borders, checkpoints<br><strong>Deadline:</strong> June 30, 2026<br><strong>Bionote:</strong> 50–80 words<br><strong>Submit to:</strong> team.livingsociologylab@gmail.com<span class="badge bo" style="display:block">Open</span></div></div>
+          <div class="stream"><div class="stream-icon">📄</div><h3>Analyses &amp; Interventions</h3><p class="stream-sub">Peer Reviewed Academic Writing</p><p>Rigorous, peer-reviewed analytical essays, research notes, and policy interventions grounded in sociological observation. For researchers, academics, and advanced students.</p><div class="stream-meta"><strong>Word Limit:</strong> 3,000–7,000 words<br><strong>Review:</strong> Double-blind peer review<br><strong>Decisions:</strong> 4–6 weeks<br><strong>Deadline:</strong> Rolling<br><strong>Submit to:</strong> info@thekural.in<span class="badge br" style="display:block">Rolling Submissions</span></div></div>
+          <div class="stream"><div class="stream-icon">🏺</div><h3>Criticulture</h3><p class="stream-sub">Everyday Knowledge Systems</p><p>Document and interpret everyday knowledge systems, local practices, and lived epistemologies. From grandmother's weather predictions to marketplace negotiation rituals.</p><div class="stream-meta"><strong>Word Limit:</strong> 1,500–4,000 words<br><strong>Multimedia:</strong> Text, audio, photographs welcome<br><strong>Deadline:</strong> Rolling<br><strong>Submit to:</strong> info@thekural.in<span class="badge br" style="display:block">Rolling Submissions</span></div></div>
+        </div>
+      </div>
+      <div class="cpanel" id="cp-seeing">
+        <div class="two-col">
+          <div><h3 style="font-family:'EB Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px">Seeing Society — Visual Field Notes</h3><p style="font-size:15px;line-height:1.8;color:var(--mid);margin-bottom:20px">A curated photographic exploration of social life, published quarterly. Submit up to 3 photographs accompanied by 100-word field notes. All contributors receive full academic citation upon publication.</p><div class="pq"><blockquote>"Current theme: <em>Thresholds</em> — doorways, borders, checkpoints, moments of passage."</blockquote></div></div>
+          <div><div class="gl-box"><h4>Submission Guidelines</h4><table class="gl-table"><tr><td>Photographs</td><td>Original, taken by the contributor</td></tr><tr><td>Field Notes</td><td>100 words per photograph</td></tr><tr><td>Theme</td><td>'Thresholds' — doorways, borders, checkpoints, moments of passage</td></tr><tr><td>Citation</td><td>Full academic citation upon publication</td></tr><tr><td>Bionote</td><td>50–80 words (name, affiliation, interests)</td></tr><tr><td>Deadline</td><td>June 30, 2026</td></tr><tr><td>Submit to</td><td>team.livingsociologylab@gmail.com</td></tr></table></div></div>
+        </div>
+      </div>
+      <div class="cpanel" id="cp-analyses">
+        <div class="two-col">
+          <div><h3 style="font-family:'EB Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px">Analyses &amp; Interventions</h3><p style="font-size:15px;line-height:1.8;color:var(--mid)">Rigorous, peer-reviewed analytical essays, research notes, and policy interventions grounded in sociological observation. For researchers, academics, and advanced students seeking publication-quality output.</p></div>
+          <div><div class="gl-box"><h4>Submission Guidelines</h4><table class="gl-table"><tr><td>Review Process</td><td>Double-blind peer review</td></tr><tr><td>Requirements</td><td>Methodology, ethical statement, and references</td></tr><tr><td>Originality</td><td>Original, unpublished work only</td></tr><tr><td>IP Rights</td><td>Contributors retain full intellectual property</td></tr><tr><td>Word Limit</td><td>3,000–7,000 words</td></tr><tr><td>Decisions</td><td>4–6 weeks</td></tr><tr><td>Submit to</td><td>info@thekural.in</td></tr></table></div></div>
+        </div>
+      </div>
+      <div class="cpanel" id="cp-criticulture">
+        <div class="two-col">
+          <div><h3 style="font-family:'EB Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px">Criticulture</h3><p style="font-size:15px;line-height:1.8;color:var(--mid)">Document and interpret everyday knowledge systems, local practices, and lived epistemologies. From grandmother's weather predictions to marketplace negotiation rituals — the knowledge that lives outside textbooks.</p></div>
+          <div><div class="gl-box"><h4>Submission Guidelines</h4><table class="gl-table"><tr><td>Context</td><td>Contextualise the practice within its social setting</td></tr><tr><td>Geography</td><td>Include geographic and cultural context</td></tr><tr><td>Ethics</td><td>Credit and consent for knowledge-holders are mandatory</td></tr><tr><td>Format</td><td>Text, audio transcripts, photographs all welcome</td></tr><tr><td>Word Limit</td><td>1,500–4,000 words</td></tr><tr><td>Submit to</td><td>info@thekural.in</td></tr></table></div></div>
+        </div>
+      </div>
+      <div class="gl-box" style="margin-top:48px"><h4>General Submission Guidelines</h4><table class="gl-table"><tr><td>Originality</td><td>All submissions must be original and unpublished</td></tr><tr><td>Bionote</td><td>Include a bionote (50–80 words) with your submission</td></tr><tr><td>Ethics</td><td>Ethical consent must be obtained for all human subjects</td></tr><tr><td>Anonymisation</td><td>Anonymise all identifiable information in observations</td></tr><tr><td>Language</td><td>Submissions accepted in English (other languages considered)</td></tr><tr><td>IP Rights</td><td>Contributors retain intellectual property rights</td></tr><tr><td>Questions</td><td>info@thekural.in</td></tr></table></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ DISCIPLINE ═══════════ -->
+<div class="page" id="page-discipline">
+  <section class="sec">
+    <div class="wrap-sm">
+      <p class="sec-kicker">Chapter 1</p><h1 class="sec-title">What Is Sociology, Really?</h1><div class="rule"></div>
+      <p style="font-size:16px;line-height:1.9;margin-bottom:18px">Picture a moment: you are on public transport and you notice something. The seats next to certain kinds of people remain empty longer than others. That noticing — systematic, curious, honest — is the beginning of sociology.</p>
+      <p style="font-size:16px;line-height:1.9;margin-bottom:18px">Sociology is the disciplined study of how society works: how it produces inequality, how it sustains itself through institutions and rituals, how individuals are shaped by — and occasionally reshape — the social worlds they inhabit.</p>
+      <div class="pq"><blockquote>"The first wisdom of sociology is this: things are not what they seem."</blockquote><cite>— Peter Berger</cite></div>
+    </div>
+  </section>
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <p class="sec-kicker">Chapter 2</p><h2 class="sec-title">The Founders and Their Questions</h2><div class="rule"></div>
+      <p class="sec-sub" style="margin-bottom:40px">Six thinkers who asked the questions that built a discipline.</p>
+      <div class="tgrid">
+        <div class="thinker"><p class="ty">1818–1883</p><h3>Karl Marx</h3><blockquote>"Who owns the means of production, and what does that do to human relationships?"</blockquote><p class="twhy"><b>Why now:</b> The gig economy, zero-hours contracts, platform capitalism.</p><span class="ttag">Conflict Theory</span></div>
+        <div class="thinker"><p class="ty">1858–1917</p><h3>Émile Durkheim</h3><blockquote>"What holds society together — and what happens when it breaks apart?"</blockquote><p class="twhy"><b>Why now:</b> Social isolation, algorithmic anomie, pandemic disconnection.</p><span class="ttag">Structural Functionalism</span></div>
+        <div class="thinker"><p class="ty">1864–1920</p><h3>Max Weber</h3><blockquote>"How does rationalization reshape the human experience of meaning?"</blockquote><p class="twhy"><b>Why now:</b> Bureaucracy, algorithmic management, the disenchantment of digital work.</p><span class="ttag">Social Action Theory</span></div>
+        <div class="thinker"><p class="ty">1868–1963</p><h3>W.E.B. Du Bois</h3><blockquote>"What does it mean to live inside a system not built for you?"</blockquote><p class="twhy"><b>Why now:</b> Structural racism, double consciousness in digital spaces.</p><span class="ttag">Critical Race Sociology</span></div>
+        <div class="thinker"><p class="ty">1858–1918</p><h3>Georg Simmel</h3><blockquote>"How does the form of social interaction shape its content?"</blockquote><p class="twhy"><b>Why now:</b> Network sociology, the sociology of strangers, digital social forms.</p><span class="ttag">Formal Sociology</span></div>
+        <div class="thinker"><p class="ty">1922–1982</p><h3>Erving Goffman</h3><blockquote>"How do we perform ourselves for one another — and why?"</blockquote><p class="twhy"><b>Why now:</b> Social media self-presentation, impression management.</p><span class="ttag">Symbolic Interactionism</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-kicker">Chapter 3</p><h2 class="sec-title">Why Sociology Now? Five Urgent Reasons</h2><div class="rule"></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Fracturing of Shared Social Reality</h3><p>We live in an era of epistemic fragmentation. People occupy entirely different information environments and increasingly lack shared frameworks for evaluating evidence.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Inequality in the Platform Economy</h3><p>Algorithmic management of labour — Uber, Deliveroo, freelance platforms — represents a new form of class relation that classical economics cannot adequately describe. Sociology can.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Decolonising Knowledge Systems</h3><p>Whose observations count as valid research? Whose methods are treated as rigorous? Building a genuinely inclusive platform is a sociological intervention, not just an administrative one.</p></div>
+      </div>
+      <div class="steps" style="margin-top:1px;border-top:1px solid var(--rule)">
+        <div class="step"><div class="step-n">4</div><h3>Climate Grief as Sociological Phenomenon</h3><p>How societies respond to ecological collapse — through denial, activism, adaptation, or mourning — is fundamentally a sociological question.</p></div>
+        <div class="step"><div class="step-n">5</div><h3>The Sociology of Digital Intimacy</h3><p>Loneliness, parasocial bonds, algorithmic relationships, the performance of authenticity online: these are among the defining social experiences of the 2020s.</p></div>
+        <div class="step" style="background:var(--gold);cursor:pointer;border-right:none" onclick="sp('writing-room')"><h3 style="color:#fff">Enter the Writing Room →</h3><p style="color:rgba(255,255,255,.8)">You already see sociologically. You just haven't been given permission to trust what you see.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ WRITING ROOM ═══════════ -->
+<div class="page" id="page-writing-room">
+  <section class="sec">
+    <div class="wrap-sm">
+      <p class="sec-kicker">The Writing Room</p><h1 class="sec-title">A Guide to Sociological Thinking</h1><div class="rule"></div>
+      <p style="font-size:15.5px;line-height:1.8;color:var(--mid);margin-bottom:48px">A non-prescriptive, generous guide to thinking and writing sociologically. Built for new researchers and anyone who suspects the world is more legible than they have been taught to believe.</p>
+      <div class="acc">
+        <div class="ai open"><div class="ah" onclick="ta(this)"><div><p class="ar">Room 1</p><h3 class="at">What Counts as Sociology?</h3><p class="as2">On broadening the discipline's self-understanding</p></div><span class="apl">+</span></div><div class="ab"><p>Sociology is not the exclusive property of universities, peer-reviewed journals, or institutional research. It begins in the noticing — in the capacity to look at ordinary social life and ask: what is actually happening here? Who benefits from this arrangement? What makes this seem natural, when it isn't?</p><p>The discipline has historically drawn sharp lines around what counts as legitimate knowledge. Ethnography from the Global South was long dismissed as anecdote. Community-based research was treated as pre-scientific. Lived experience was considered too subjective to count.</p><p>At The Kural, we work against these boundaries. A careful field note from a sabzi mandi is sociology. A documented observation of how domestic workers navigate CCTV cameras is sociology. The knowledge that lives in practice — in the body, in the market, in the home — is the starting point, not the supplement.</p><p><em>You don't need a PhD to see sociologically. You need a notebook and the permission to take your own observations seriously.</em></p></div></div>
+        <div class="ai"><div class="ah" onclick="ta(this)"><div><p class="ar">Room 2</p><h3 class="at">How to Write a Field Note</h3><p class="as2">A practical guide to sociological observation</p></div><span class="apl">+</span></div><div class="ab"><p>A field note is not a diary entry and not an academic essay. It sits between the two: rigorous but personal, structured but open to what surprises you.</p><p><strong>Start with the scene.</strong> Where are you? What time is it? What is the physical and social arrangement of the space? Who is present, and who is absent? What is happening, and what is conspicuously not happening?</p><p><strong>Move to the detail.</strong> Pick one specific interaction, object, or behavior that caught your attention. Describe it precisely. What did you see? What did people say? What did bodies do?</p><p><strong>Ask the sociological question.</strong> What does this detail reveal about a larger social pattern? What does it tell you about power, inequality, identity, belonging, or exclusion?</p><p><strong>Note your position.</strong> Who are you in relation to this scene? How does your presence change it? What might you be missing?</p><p>A field note of 300–500 words that does all of this is worth more than a polished essay that says nothing specific.</p></div></div>
+        <div class="ai"><div class="ah" onclick="ta(this)"><div><p class="ar">Room 3</p><h3 class="at">The Ethics of Looking</h3><p class="as2">On observation, consent, and power dynamics in everyday research</p></div><span class="apl">+</span></div><div class="ab"><p>Observational research is not neutral. When you document someone's labour, language, or behaviour, you are making a claim about them — even if you never publish it. This creates obligations.</p><p><strong>Consent is not always straightforward in public space.</strong> You do not need consent to observe what happens in a public market or on a train platform. But you do need it if you are directly interviewing someone, photographing individuals, or documenting private or semi-private interactions.</p><p><strong>Anonymisation is non-negotiable.</strong> Change names, locations, and identifying details unless the person explicitly consents to being identified. This is not bureaucratic caution — it is respect.</p><p><strong>Power dynamics matter.</strong> Are you observing people who have less institutional power than you? This should be acknowledged and reflected in how you write.</p><p><strong>Credit the knowledge-holders.</strong> If a grandmother teaches you how she predicts rain from cloud formations, she is a collaborator, not a data point.</p></div></div>
+        <div class="ai"><div class="ah" onclick="ta(this)"><div><p class="ar">Room 4</p><h3 class="at">You Are Allowed to Doubt</h3><p class="as2">On uncertainty, imposter syndrome, and the epistemology of not knowing</p></div><span class="apl">+</span></div><div class="ab"><p>One of the most common reasons people do not submit their observations or writing is the conviction that they are not qualified — that their work is not rigorous enough, theoretical enough, or certain enough.</p><p>This is imposter syndrome, and it is most acute in people whose relationship to formal academic institutions is already complicated — first-generation scholars, researchers outside the Global North, students who feel they are still learning.</p><p>The Kural is explicitly built for these researchers. We believe that uncertainty, when named honestly, is a form of intellectual rigour — not its absence. A field note that says "I am not sure what to make of this, but I noticed that..." is more useful than one that forces a confident conclusion onto a complex observation.</p><p>You are allowed to not know. You are allowed to ask the question before you have the answer.</p></div></div>
+        <div class="ai"><div class="ah" onclick="ta(this)"><div><p class="ar">Room 5</p><h3 class="at">Prompts for Sociological Thinking</h3><p class="as2">A library of open questions to make you see differently</p></div><span class="apl">+</span></div><div class="ab"><p>Use these prompts as starting points. They are not research questions — they are invitations to look more carefully at something ordinary.</p><ul class="plist"><li>Who is missing from this space, and what does their absence tell you?</li><li>What rule is everyone following that no one has written down?</li><li>What would happen to this interaction if you changed one variable — the gender, caste, class, or age of one participant?</li><li>What does this everyday practice assume about who belongs here?</li><li>Where does the market end and the social relationship begin?</li><li>Who gets to move through this space freely, and who has to negotiate their passage?</li><li>What knowledge is being used here that does not appear in any textbook?</li><li>What would Goffman notice about this situation? What would Du Bois notice?</li><li>If you described this observation to someone from another culture, what would surprise them?</li><li>What story does this space tell about itself — and what story is it hiding?</li></ul></div></div>
+      </div>
+      <div style="text-align:center;margin-top:48px;padding:36px;background:var(--off);border-top:2px solid var(--ink)">
+        <p style="font-family:'EB Garamond',serif;font-size:20px;font-style:italic;margin-bottom:18px">Ready to contribute your observations?</p>
+        <a class="btn btn-gold" onclick="sp('contribute')">Submit to The Kural →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div class="page" id="page-about">
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-kicker">About The Kural</p><h1 class="sec-title">Built by researchers, for researchers.</h1><div class="rule"></div>
+      <div class="two-col" style="margin-bottom:60px">
+        <div>
+          <p style="font-size:16px;line-height:1.9;margin-bottom:18px">The Kural is a platform for writing that emerges from a simple but persistent concern: much of what is thought, researched, and debated does not travel beyond academic spaces. Papers are presented, arguments are developed, and insights take shape, yet they often remain within conferences, classrooms, or institutional archives.</p>
+          <p style="font-size:16px;line-height:1.9;margin-bottom:18px">The Kural works within this gap. It is a space that brings together structured and unstructured forms of writing, where academic ideas can be revisited, reworked, and articulated for a wider public. Rather than simplifying research, we are interested in how it can be written differently — how arguments can remain rigorous while becoming more accessible, reflective, and open to engagement.</p>
+          <p style="font-size:16px;line-height:1.9">Conceived as a collaborative initiative, The Kural brings together emerging scholars interested in extending academic conversations beyond their usual boundaries. At its core, it is an effort to ensure that what exists is not only recorded, but also heard.</p>
+        </div>
+        <div>
+          <div class="pq"><blockquote>"The most important sociological observations were dying in notebooks and mental drafts, never reaching the commons."</blockquote><cite>— Living Sociology Lab founding statement</cite></div>
+          <table class="gl-table" style="margin-top:28px;border-top:2px solid var(--ink)">
+            <tr><td>Founded</td><td>2025</td></tr>
+            <tr><td>Based</td><td>India (distributed team)</td></tr>
+            <tr><td>Affiliation</td><td>Living Sociology Lab</td></tr>
+            <tr><td>Contact</td><td>info@thekural.in</td></tr>
+            <tr><td>Submissions</td><td>team.livingsociologylab@gmail.com</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="sec-kicker">Our Commitments</p><h2 class="sec-title">Three Things We Stand For</h2><div class="rule"></div>
+      <div class="three-col" style="margin-top:32px">
+        <div class="tcol"><h3>Democratise Scholarship</h3><p>Rigorous observation is not the exclusive province of those with institutional affiliation. The platform is built to credit, publish, and amplify the work of researchers at every career stage.</p></div>
+        <div class="tcol"><h3>Decolonise Knowledge</h3><p>We are attentive to how knowledge is produced, who it speaks to, and what remains outside its reach. We actively prioritise perspectives from the Global South and communities formal sociology has historically overlooked.</p></div>
+        <div class="tcol"><h3>Sustain Dialogue</h3><p>We want writing to function not as closure but as continuation — as an opening into further conversation, collaboration, and inquiry. Every publication is an invitation to respond.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ CONNECT ═══════════ -->
+<div class="page" id="page-connect">
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-kicker">Stay Connected</p><h1 class="sec-title">Follow Our Work</h1><div class="rule"></div>
+      <p class="sec-sub">Follow us for new observations, calls for submissions, sociological prompts, and updates from the field.</p>
+      <div class="soc-row">
+        <a class="sc" href="https://instagram.com/livingsociologylab" target="_blank"><div class="sc-icon">📸</div><p class="sc-name">Instagram</p><p class="sc-handle">@livingsociologylab</p></a>
+        <a class="sc" href="https://x.com/livingsoclab" target="_blank"><div class="sc-icon">𝕏</div><p class="sc-name">X (Twitter)</p><p class="sc-handle">@livingsoclab</p></a>
+        <a class="sc" href="https://threads.net/@livingsociologylab" target="_blank"><div class="sc-icon">@</div><p class="sc-name">Threads</p><p class="sc-handle">@livingsociologylab</p></a>
+        <a class="sc" href="https://linkedin.com/company/living-sociology-lab" target="_blank"><div class="sc-icon">in</div><p class="sc-name">LinkedIn</p><p class="sc-handle">Living Sociology Lab</p></a>
+      </div>
+      <div class="fwrap">
+        <div class="fcol">
+          <h3 style="font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:4px">Send a Message</h3>
+          <p style="font-size:13.5px;color:var(--light)">We typically respond within 5 working days.</p>
+          <div class="fg"><label>Your Name</label><input type="text" id="cf-name" placeholder="Full name" /></div>
+          <div class="fg"><label>Email</label><input type="email" id="cf-email" placeholder="your@email.com" /></div>
+          <div class="fg"><label>Subject</label><input type="text" id="cf-subject" placeholder="Submission, partnership, enquiry…" /></div>
+          <div class="fg"><label>Message</label><textarea id="cf-msg" rows="5" placeholder="Your message…"></textarea></div>
+          <div id="cf-status" style="display:none;padding:10px 14px;font-size:13px;margin-bottom:8px"></div>
+          <button class="btn btn-ink" id="cf-btn" onclick="sendContact()">Send Message →</button>
+        </div>
+        <div class="caside">
+          <h3>Primary Contact</h3>
+          <p>For submissions, collaborations, institutional partnerships, and media enquiries.</p>
+          <a class="cemail" href="mailto:info@thekural.in">info@thekural.in</a>
+          <div style="margin-top:28px"><h3>Submissions</h3><p style="margin-bottom:6px">Academic Writing &amp; Criticulture:</p><a class="cemail" href="mailto:info@thekural.in">info@thekural.in</a><p style="margin-top:18px;margin-bottom:6px">Seeing Society (Visual):</p><a class="cemail" href="mailto:team.livingsociologylab@gmail.com">team.livingsociologylab@gmail.com</a></div>
+          <div style="margin-top:28px;border-top:1px solid var(--rule);padding-top:22px">
+            <h3>Newsletter</h3>
+            <p style="margin-bottom:14px">Get updates on new calls for submissions and published work.</p>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex"><input type="email" id="nl-email" placeholder="your@email.com" style="flex:1;padding:11px 14px;border:1.5px solid var(--rule);border-right:none;font-size:14px;font-family:inherit;outline:none;background:#fff" /><button class="btn btn-ink" id="nl-btn" style="padding:11px 20px;font-size:12.5px" onclick="sendNewsletter()">Subscribe</button></div><div id="nl-status" style="display:none;padding:8px 12px;font-size:13px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><span class="footer-logo-text">The Kural</span><p>The Kural is a platform for writing that travels beyond academic spaces — bringing sociological knowledge into the commons.</p></div>
+      <div class="fcol2"><h5>Explore</h5><a onclick="sp('home')">Home</a><a onclick="sp('explore')">Archive</a><a onclick="sp('discipline')">The Discipline</a><a onclick="sp('writing-room')">Writing Room</a></div>
+      <div class="fcol2"><h5>Contribute</h5><a onclick="sp('contribute')">Seeing Society</a><a onclick="sp('contribute')">Analyses &amp; Interventions</a><a onclick="sp('contribute')">Criticulture</a></div>
+      <div class="fcol2"><h5>About</h5><a onclick="sp('about')">About The Kural</a><a onclick="sp('connect')">Contact Us</a><a href="mailto:info@thekural.in">info@thekural.in</a><a onclick="ol()">Team Login</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 The Kural · Living Sociology Lab · All rights reserved</span><span>Voices &amp; Perceptions</span></div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="ov" id="lov"><div class="modal"><button class="mx" onclick="cl()">×</button><h2>Team Login</h2><p class="msub">Editorial dashboard access</p><div class="lerr" id="le">Incorrect credentials. Contact info@thekural.in for access.</div><div class="lok" id="lk">Welcome back! Login successful.</div><div class="fg" style="margin-bottom:14px"><label>Email</label><input type="email" id="le2" placeholder="team@thekural.in" /></div><div class="fg" style="margin-bottom:22px"><label>Password</label><input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')dl()" /></div><button class="btn btn-ink" style="width:100%;justify-content:center" onclick="dl()">Sign In →</button><p class="mfoot">For access, contact <a href="mailto:info@thekural.in">info@thekural.in</a></p></div></div>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────────────
+function sp(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('[data-p]').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  const lk=document.querySelector('[data-p="'+id+'"]');
+  if(lk)lk.classList.add('active');
+  document.getElementById('mnav').classList.remove('open');
+  if(id==='home')setTimeout(()=>ic('cc1'),100);
+  if(id==='explore')setTimeout(()=>ic('cc2'),100);
+}
+function tn(){document.getElementById('mnav').classList.toggle('open')}
+window.addEventListener('scroll',()=>{document.getElementById('mast').classList.toggle('sh',window.scrollY>8)});
+
+// ─── LOGIN MODAL ───────────────────────────────────────────────
+// ⚠️ IMPORTANT: Hardcoded credentials have been removed for security.
+// For a real login system you need a backend (e.g. Firebase Auth, Supabase, or your own API).
+// The form below sends credentials to your own API endpoint.
+// Replace '/api/login' with your actual auth endpoint.
+function ol(){document.getElementById('lov').classList.add('open')}
+function cl(){
+  document.getElementById('lov').classList.remove('open');
+  document.getElementById('le').style.display='none';
+  document.getElementById('lk').style.display='none';
+  document.getElementById('le2').value='';
+  document.getElementById('lp').value='';
+}
+document.getElementById('lov').addEventListener('click',function(e){if(e.target===this)cl()});
+async function dl(){
+  const e=document.getElementById('le2').value.trim();
+  const p=document.getElementById('lp').value;
+  const er=document.getElementById('le'),ok=document.getElementById('lk');
+  er.style.display='none';ok.style.display='none';
+  if(!e||!p){er.textContent='Please enter both email and password.';er.style.display='block';return;}
+  // TODO: Replace this fetch with your actual authentication endpoint.
+  // Example using Firebase, Supabase, or your own backend:
+  // const res = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:e,password:p}) });
+  // const data = await res.json();
+  // if(data.success){ ok.style.display='block'; setTimeout(cl,1600); }
+  // else { er.textContent='Incorrect credentials.'; er.style.display='block'; }
+  er.textContent='Login is not yet configured. Please contact info@thekural.in for access.';
+  er.style.display='block';
+}
+
+// ─── CONTACT FORM (EmailJS) ────────────────────────────────────
+// Setup: https://www.emailjs.com/
+// 1. Create a free account at emailjs.com
+// 2. Add an Email Service (Gmail, Outlook, etc.)
+// 3. Create an Email Template — use variables: {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+// 4. Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' below with your actual IDs
+// 5. Replace 'YOUR_PUBLIC_KEY' in the <head> with your EmailJS public key
+async function sendContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const subject=document.getElementById('cf-subject').value.trim();
+  const msg=document.getElementById('cf-msg').value.trim();
+  const status=document.getElementById('cf-status');
+  const btn=document.getElementById('cf-btn');
+  if(!name||!email||!msg){
+    status.textContent='Please fill in your name, email, and message.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:10px 14px;font-size:13px';
+    return;
+  }
+  btn.textContent='Sending…';btn.disabled=true;
+  try{
+    await emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{
+      from_name:name, from_email:email, subject:subject||'Enquiry', message:msg,
+      to_email:'info@thekural.in'
+    });
+    status.textContent='Thank you — we will respond within 5 working days.';
+    status.style.cssText='display:block;background:#e8f5e9;color:#1b5e20;padding:10px 14px;font-size:13px';
+    document.getElementById('cf-name').value='';
+    document.getElementById('cf-email').value='';
+    document.getElementById('cf-subject').value='';
+    document.getElementById('cf-msg').value='';
+  }catch(err){
+    status.textContent='Something went wrong. Please email us directly at info@thekural.in';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:10px 14px;font-size:13px';
+  }
+  btn.textContent='Send Message →';btn.disabled=false;
+}
+
+// ─── NEWSLETTER (EmailJS) ──────────────────────────────────────
+// Uses a separate EmailJS template for newsletter signups.
+// Create a template with variable: {{subscriber_email}}
+// Replace 'YOUR_NEWSLETTER_TEMPLATE_ID' below.
+async function sendNewsletter(){
+  const email=document.getElementById('nl-email').value.trim();
+  const status=document.getElementById('nl-status');
+  const btn=document.getElementById('nl-btn');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.textContent='Please enter a valid email address.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:8px 12px;font-size:13px';
+    return;
+  }
+  btn.textContent='…';btn.disabled=true;
+  try{
+    await emailjs.send('YOUR_SERVICE_ID','YOUR_NEWSLETTER_TEMPLATE_ID',{
+      subscriber_email:email, to_email:'info@thekural.in'
+    });
+    status.textContent='✓ Subscribed! You\'ll hear from us soon.';
+    status.style.cssText='display:block;background:#e8f5e9;color:#1b5e20;padding:8px 12px;font-size:13px';
+    document.getElementById('nl-email').value='';
+  }catch(err){
+    status.textContent='Something went wrong. Please try again.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:8px 12px;font-size:13px';
+  }
+  btn.textContent='Subscribe';btn.disabled=false;
+}
+
+// ─── MISC UI ───────────────────────────────────────────────────
+function ft(btn,gid){document.getElementById(gid).querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function sv(m,btn){btn.parentElement.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');['obs','ins','pho'].forEach(x=>{const el=document.getElementById('v-'+x);if(el)el.style.display=x===m?'block':'none';});}
+function ds(){const q=document.getElementById('si').value.trim();if(q)alert('Search for "'+q+'" — full search coming soon.');}
+function ct(tab,id){document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.cpanel').forEach(p=>p.classList.remove('on'));tab.classList.add('on');const el=document.getElementById('cp-'+id);if(el)el.classList.add('on');}
+function ta(head){head.closest('.ai').classList.toggle('open')}
+
+// ─── CONSTELLATION CANVAS ─────────────────────────────────────
+function ic(id){
+  const canvas=document.getElementById(id);
+  if(!canvas||canvas._r)return;
+  canvas._r=true;
+  const ctx=canvas.getContext('2d');
+  const rs=()=>{canvas.width=canvas.parentElement.offsetWidth;canvas.height=canvas.parentElement.offsetHeight;};
+  rs();window.addEventListener('resize',rs);
+  const pts=Array.from({length:55},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.4+.5}));
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;});
+    pts.forEach((a,i)=>{pts.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){ctx.beginPath();ctx.strokeStyle=`rgba(184,134,11,${.9-d/110})`;ctx.lineWidth=.7;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}});ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='rgba(184,134,11,.75)';ctx.fill();});
+    requestAnimationFrame(draw);
+  })();
+}
+window.addEventListener('load',()=>ic('cc1'));
+</script>
+</body>
+</html>
