@@ -4,6 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Kural — Voices & Perceptions</title>
+ 
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="The Kural is a platform for sociological writing that travels beyond academic spaces — bringing knowledge into the commons. Submit field observations, essays, and photographs." />
+  <meta name="keywords" content="sociology, field observations, criticulture, living sociology lab, academic writing, India" />
+  <meta name="author" content="Living Sociology Lab" />
+  <link rel="canonical" href="https://thekural.in/" />
+ 
+  <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thekural.in/" />
+  <meta property="og:title" content="The Kural — Voices & Perceptions" />
+  <meta property="og:description" content="A platform for sociological writing that travels beyond academic spaces. Submit observations, essays, and photographs to the Living Archive." />
+  <meta property="og:image" content="https://thekural.in/backdrop.jpeg" />
+  <meta property="og:site_name" content="The Kural" />
+ 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@livingsoclab" />
+  <meta name="twitter:title" content="The Kural — Voices & Perceptions" />
+  <meta name="twitter:description" content="A platform for sociological writing that travels beyond academic spaces." />
+  <meta name="twitter:image" content="https://thekural.in/backdrop.jpeg" />
+ 
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    // Replace 'YOUR_PUBLIC_KEY' with your EmailJS public key
+    // Get it from: https://dashboard.emailjs.com/admin/account
+    (function(){ emailjs.init({ publicKey: 'YOUR_PUBLIC_KEY' }); })();
+  </script>
+ 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
@@ -18,14 +48,14 @@
     body{font-family:'Libre Franklin',sans-serif;background:var(--w);color:var(--ink);overflow-x:hidden}
     a{text-decoration:none;color:inherit}
     button{cursor:pointer;font-family:inherit}
-
+ 
     /* TOP BAR */
     #topbar{height:var(--nt);background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:fixed;top:0;left:0;right:0;z-index:200}
     .tb-left{display:flex;gap:20px}
-    .tb-left a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:500;transition:color .2s}
-    .tb-left a:hover{color:var(--gold)}
+    .tb-left a,.tb-btn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:500;transition:color .2s;background:none;border:none;padding:0}
+    .tb-left a:hover,.tb-btn:hover{color:var(--gold)}
     .tb-right{font-size:11px;letter-spacing:.05em;color:rgba(255,255,255,.35)}
-
+ 
     /* MASTHEAD */
     #mast{position:fixed;top:var(--nt);left:0;right:0;z-index:190;height:var(--nm);background:var(--w);border-bottom:2px solid var(--ink);display:flex;align-items:center;padding:0 32px;gap:20px;transition:box-shadow .3s}
     #mast.sh{box-shadow:0 2px 12px rgba(0,0,0,.1)}
@@ -34,21 +64,21 @@
     .mast-div{width:1px;height:28px;background:var(--rule);flex-shrink:0}
     .mast-tag{font-family:'EB Garamond',serif;font-size:13px;font-style:italic;color:var(--mid);flex-shrink:0}
     .mast-nav{display:flex;align-items:center;gap:0;margin-left:auto}
-    .mast-nav a{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;height:var(--nm);display:flex;align-items:center;color:var(--ink);border-bottom:3px solid transparent;transition:all .2s}
-    .mast-nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
-    .mast-nav a.active{border-bottom-color:var(--ink)}
-    .mast-nav .ncta{background:var(--ink);color:#fff;padding:9px 18px;height:auto;border-bottom:none;margin-left:14px;font-size:11px;letter-spacing:.08em;transition:background .2s}
-    .mast-nav .ncta:hover{background:var(--gold);border-bottom-color:transparent;color:#fff}
+    .mast-nav a,.mast-nav .nav-btn{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 14px;height:var(--nm);display:flex;align-items:center;color:var(--ink);border-bottom:3px solid transparent;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none}
+    .mast-nav a:hover,.mast-nav .nav-btn:hover{color:var(--gold);border-bottom-color:var(--gold)}
+    .mast-nav a.active,.mast-nav .nav-btn.active{border-bottom-color:var(--ink)}
+    .mast-nav .ncta{background:var(--ink);color:#fff;padding:9px 18px;height:auto;border-bottom:none!important;margin-left:14px;font-size:11px;letter-spacing:.08em;transition:background .2s}
+    .mast-nav .ncta:hover{background:var(--gold);border-bottom-color:transparent!important;color:#fff}
     .hbg{display:none;background:none;border:none;padding:4px;margin-left:auto}
     .hbg span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
-
+ 
     /* PAGES */
     .page{display:none;padding-top:calc(var(--nt) + var(--nm));min-height:100vh}
     .page.active{display:block}
-
+ 
     /* HERO */
     .hero{position:relative;height:calc(100vh - var(--nt) - var(--nm));min-height:500px;max-height:800px;overflow:hidden}
-    .hero-bg{position:absolute;inset:0;background:url('backdrop.jpeg') center 35%/cover no-repeat}
+    .hero-bg{position:absolute;inset:0;background:url('backdrop.jpeg') center 35%/cover no-repeat, linear-gradient(135deg, #1c1c1c 0%, #3a2e1a 50%, #1c1c1c 100%)}
     .hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.42) 45%,rgba(0,0,0,.12) 100%)}
     .hero-body{position:absolute;bottom:0;left:0;right:0;padding:0 56px 52px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
     .hero-text{max-width:640px}
@@ -61,7 +91,7 @@
     .hs-n{font-family:'EB Garamond',serif;font-size:38px;font-weight:700;color:var(--gold);line-height:1;text-align:center}
     .hs-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);text-align:center;margin-top:3px}
     .hs-sep{height:1px;background:rgba(255,255,255,.12)}
-
+ 
     /* BUTTONS */
     .btn{display:inline-flex;align-items:center;gap:6px;padding:11px 26px;font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:none;transition:all .22s;font-family:inherit;cursor:pointer}
     .btn-gold{background:var(--gold);color:#fff}
@@ -74,7 +104,7 @@
     .btn-od:hover{background:var(--ink);color:#fff}
     .btn-w{background:#fff;color:var(--gold)}
     .btn-w:hover{background:#f5f0e0}
-
+ 
     /* LAYOUT */
     .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
     .wrap-sm{max-width:820px;margin:0 auto;padding:0 40px}
@@ -85,7 +115,7 @@
     .sec-title{font-family:'EB Garamond',serif;font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.15;margin-bottom:10px}
     .sec-sub{font-size:15px;line-height:1.75;color:var(--mid);max-width:580px}
     .rule{width:36px;height:2px;background:var(--gold);margin:14px 0}
-
+ 
     /* EDITORIAL GRID */
     .ed-grid{border-top:2px solid var(--ink)}
     .ed-grid-3{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto}
@@ -104,13 +134,13 @@
     .ed-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
     .erc{padding:24px;border-right:1px solid var(--rule)}
     .erc:last-child{border-right:none}
-
+ 
     /* CTA BAND */
     .cta-band{background:var(--gold);padding:40px 0}
     .cta-band-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
     .cta-band h3{font-family:'EB Garamond',serif;font-size:26px;font-weight:700;color:#fff}
     .cta-band p{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
-
+ 
     /* STEPS */
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:40px}
     .step{padding:36px 32px;border-right:1px solid var(--rule);position:relative}
@@ -120,7 +150,7 @@
     .step p{font-size:14px;line-height:1.75;color:var(--mid)}
     .step-lnk{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:1px;transition:color .2s}
     .step-lnk:hover{color:var(--gold-h)}
-
+ 
     /* CONSTELLATION */
     .c-wrap{position:relative;background:var(--ink);padding:52px 40px;overflow:hidden}
     #cc1,#cc2{position:absolute;inset:0;opacity:.4;pointer-events:none}
@@ -131,7 +161,7 @@
     .c-card h4{font-family:'EB Garamond',serif;font-size:17px;color:#fff;line-height:1.35;margin-bottom:8px}
     .c-card p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
     .c-loc{margin-top:14px;font-size:11.5px;color:rgba(184,134,11,.7)}
-
+ 
     /* STREAMS */
     .streams{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
     .stream{padding:36px 32px;border-right:1px solid var(--rule)}
@@ -145,7 +175,7 @@
     .badge{display:inline-block;padding:2px 9px;font-size:10.5px;font-weight:700;letter-spacing:.06em;margin-top:12px}
     .bo{background:#e8f5e9;color:#2e7d32}
     .br{background:#fff3e0;color:#bf360c}
-
+ 
     /* GL TABLE */
     .gl-table{width:100%;border-collapse:collapse;margin-top:24px}
     .gl-table tr{border-bottom:1px solid var(--rule)}
@@ -155,7 +185,7 @@
     .gl-table td:last-child{color:var(--ink);line-height:1.65}
     .gl-box{border:1px solid var(--rule);background:var(--off);padding:28px 32px;margin-top:28px}
     .gl-box h4{font-family:'EB Garamond',serif;font-size:18px;font-weight:700}
-
+ 
     /* EXPLORE */
     .f-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
     .fb{padding:6px 16px;border:1.5px solid var(--rule);background:transparent;font-size:12.5px;font-weight:500;color:var(--mid);transition:all .2s;font-family:inherit}
@@ -166,7 +196,7 @@
     .sbar input:focus{border-color:var(--gold)}
     .sbar button{padding:11px 20px;background:var(--ink);color:#fff;border:none;font-size:13px;transition:background .2s}
     .sbar button:hover{background:var(--gold)}
-
+ 
     /* THINKERS */
     .tgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
     .thinker{padding:32px 28px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -177,7 +207,7 @@
     .twhy{font-size:13px;color:var(--mid);line-height:1.6}
     .twhy b{color:var(--red)}
     .ttag{display:inline-block;margin-top:12px;padding:3px 9px;background:var(--gold);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-
+ 
     /* ACCORDION */
     .acc{border-top:2px solid var(--ink);margin-top:32px}
     .ai{border-bottom:1px solid var(--rule)}
@@ -197,7 +227,7 @@
     .plist{list-style:none;margin-top:14px}
     .plist li{padding:11px 16px;background:var(--off);border-left:3px solid var(--gold);margin-bottom:7px;font-size:14px;color:var(--ink);line-height:1.55;cursor:pointer;transition:background .2s}
     .plist li:hover{background:#f0ead8}
-
+ 
     /* TWO/THREE COL */
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
     .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
@@ -205,7 +235,7 @@
     .tcol:last-child{border-right:none}
     .tcol h3{font-family:'EB Garamond',serif;font-size:20px;font-weight:700;margin-bottom:10px}
     .tcol p{font-size:14px;line-height:1.75;color:var(--mid)}
-
+ 
     /* SOCIAL */
     .soc-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:40px}
     .sc{padding:28px 24px;border-right:1px solid var(--rule);transition:background .2s;display:block;color:inherit}
@@ -214,7 +244,7 @@
     .sc-icon{font-size:20px;margin-bottom:10px}
     .sc-name{font-size:15px;font-weight:600;margin-bottom:3px}
     .sc-handle{font-size:13px;color:var(--light)}
-
+ 
     /* FORMS */
     .fwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;border-top:2px solid var(--ink);padding-top:40px}
     .fcol{display:flex;flex-direction:column;gap:16px}
@@ -225,12 +255,12 @@
     .caside h3{font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:12px}
     .caside p{font-size:14.5px;line-height:1.75;color:var(--mid);margin-bottom:18px}
     .cemail{font-size:16px;font-weight:600;color:var(--gold);border-bottom:1px solid var(--gold)}
-
+ 
     /* PULL QUOTE */
     .pq{border-left:4px solid var(--gold);padding:20px 28px;margin:28px 0;background:var(--off)}
     .pq blockquote{font-family:'EB Garamond',serif;font-size:clamp(18px,2.2vw,24px);font-style:italic;line-height:1.5;color:var(--ink)}
     .pq cite{display:block;margin-top:10px;font-size:13px;color:var(--light);font-style:normal}
-
+ 
     /* CONTRIB TABS */
     .ctabs{display:flex;border-bottom:2px solid var(--rule);margin-bottom:36px}
     .ctab{padding:13px 22px;font-size:13px;font-weight:600;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s}
@@ -238,7 +268,7 @@
     .ctab:hover:not(.on){color:var(--ink)}
     .cpanel{display:none}
     .cpanel.on{display:block}
-
+ 
     /* LOGIN MODAL */
     .ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center}
     .ov.open{display:flex}
@@ -251,7 +281,7 @@
     .lok{background:#e8f5e9;color:#1b5e20;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
     .mfoot{margin-top:14px;font-size:12.5px;color:var(--light);text-align:center}
     .mfoot a{color:var(--gold)}
-
+ 
     /* FOOTER */
     footer{background:var(--ink);color:#fff;padding:56px 0 24px}
     .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -261,7 +291,7 @@
     .fcol2 a{display:block;font-size:13.5px;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .2s;cursor:pointer}
     .fcol2 a:hover{color:var(--gold)}
     .fbot{padding-top:20px;display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.28)}
-
+ 
     /* RESPONSIVE */
     @media(max-width:960px){
       .mast-nav{display:none;flex-direction:column;padding:12px 20px;gap:0;position:absolute;top:calc(var(--nt) + var(--nm));left:0;right:0;background:#fff;border-bottom:2px solid var(--ink);z-index:180}
@@ -285,36 +315,36 @@
   </style>
 </head>
 <body>
-
+ 
 <!-- TOP BAR -->
 <div id="topbar">
   <div class="tb-left">
-    <a onclick="sp('home')">Home</a>
-    <a onclick="sp('about')">About</a>
-    <a onclick="sp('connect')">Contact</a>
-    <a onclick="ol()">Team Login</a>
+    <button class="tb-btn" onclick="sp('home')">Home</button>
+    <button class="tb-btn" onclick="sp('about')">About</button>
+    <button class="tb-btn" onclick="sp('connect')">Contact</button>
+    <button class="tb-btn" onclick="ol()">Team Login</button>
   </div>
   <div class="tb-right">Living Sociology Lab &nbsp;·&nbsp; info@thekural.in</div>
 </div>
-
+ 
 <!-- MASTHEAD -->
 <header id="mast">
-  <div class="mast-logo" onclick="sp('home')"><img src="logo.jpeg" alt="The Kural" /></div>
+  <div class="mast-logo" onclick="sp('home')" role="button" tabindex="0" aria-label="Go to home"><img src="logo.jpeg" alt="The Kural" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-family:EB Garamond,serif;font-size:22px;font-weight:700;color:var(--ink)\'>The Kural</span>'" /></div>
   <div class="mast-div"></div>
   <span class="mast-tag">Voices &amp; Perceptions</span>
   <nav class="mast-nav" id="mnav">
-    <a onclick="sp('home')" data-p="home" class="active">Home</a>
-    <a onclick="sp('explore')" data-p="explore">Explore</a>
-    <a onclick="sp('contribute')" data-p="contribute">Contribute</a>
-    <a onclick="sp('discipline')" data-p="discipline">The Discipline</a>
-    <a onclick="sp('writing-room')" data-p="writing-room">Writing Room</a>
-    <a onclick="sp('about')" data-p="about">About</a>
-    <a onclick="sp('connect')" data-p="connect">Connect</a>
-    <a onclick="sp('contribute')" class="ncta">Submit Work</a>
+    <button class="nav-btn" onclick="sp('home')" data-p="home" class="active">Home</button>
+    <button class="nav-btn" onclick="sp('explore')" data-p="explore">Explore</button>
+    <button class="nav-btn" onclick="sp('contribute')" data-p="contribute">Contribute</button>
+    <button class="nav-btn" onclick="sp('discipline')" data-p="discipline">The Discipline</button>
+    <button class="nav-btn" onclick="sp('writing-room')" data-p="writing-room">Writing Room</button>
+    <button class="nav-btn" onclick="sp('about')" data-p="about">About</button>
+    <button class="nav-btn" onclick="sp('connect')" data-p="connect">Connect</button>
+    <button class="nav-btn ncta" onclick="sp('contribute')">Submit Work</button>
   </nav>
   <button class="hbg" onclick="tn()" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
-
+ 
 <!-- ═══════════ HOME ═══════════ -->
 <div class="page active" id="page-home">
   <div class="hero">
@@ -339,7 +369,7 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- EDITORIAL GRID -->
   <section class="sec">
     <div class="wrap">
@@ -375,7 +405,7 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- CTA BAND -->
   <div class="cta-band">
     <div class="wrap cta-band-in">
@@ -386,7 +416,7 @@
       <a class="btn btn-w" onclick="sp('contribute')">Submit Photographs →</a>
     </div>
   </div>
-
+ 
   <!-- HOW IT WORKS -->
   <section class="sec sec-alt">
     <div class="wrap">
@@ -401,7 +431,7 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- CONSTELLATION -->
   <section class="sec sec-dark">
     <div class="wrap">
@@ -420,7 +450,7 @@
       <div style="margin-top:28px"><a class="btn btn-gold" onclick="sp('explore')">Explore the Full Archive →</a></div>
     </div>
   </section>
-
+ 
   <!-- WRITING ROOM CTA -->
   <section class="sec">
     <div class="wrap">
@@ -440,7 +470,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ EXPLORE ═══════════ -->
 <div class="page" id="page-explore">
   <section class="sec">
@@ -492,7 +522,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ CONTRIBUTE ═══════════ -->
 <div class="page" id="page-contribute">
   <section class="sec">
@@ -534,7 +564,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ DISCIPLINE ═══════════ -->
 <div class="page" id="page-discipline">
   <section class="sec">
@@ -575,7 +605,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ WRITING ROOM ═══════════ -->
 <div class="page" id="page-writing-room">
   <section class="sec">
@@ -596,7 +626,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ ABOUT ═══════════ -->
 <div class="page" id="page-about">
   <section class="sec">
@@ -628,7 +658,7 @@
     </div>
   </section>
 </div>
-
+ 
 <!-- ═══════════ CONNECT ═══════════ -->
 <div class="page" id="page-connect">
   <section class="sec">
@@ -645,11 +675,12 @@
         <div class="fcol">
           <h3 style="font-family:'EB Garamond',serif;font-size:22px;font-weight:700;margin-bottom:4px">Send a Message</h3>
           <p style="font-size:13.5px;color:var(--light)">We typically respond within 5 working days.</p>
-          <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name" /></div>
-          <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
-          <div class="fg"><label>Subject</label><input type="text" placeholder="Submission, partnership, enquiry…" /></div>
-          <div class="fg"><label>Message</label><textarea rows="5" placeholder="Your message…"></textarea></div>
-          <button class="btn btn-ink" onclick="alert('Thank you — we will respond within 5 working days.')">Send Message →</button>
+          <div class="fg"><label>Your Name</label><input type="text" id="cf-name" placeholder="Full name" /></div>
+          <div class="fg"><label>Email</label><input type="email" id="cf-email" placeholder="your@email.com" /></div>
+          <div class="fg"><label>Subject</label><input type="text" id="cf-subject" placeholder="Submission, partnership, enquiry…" /></div>
+          <div class="fg"><label>Message</label><textarea id="cf-msg" rows="5" placeholder="Your message…"></textarea></div>
+          <div id="cf-status" style="display:none;padding:10px 14px;font-size:13px;margin-bottom:8px"></div>
+          <button class="btn btn-ink" id="cf-btn" onclick="sendContact()">Send Message →</button>
         </div>
         <div class="caside">
           <h3>Primary Contact</h3>
@@ -659,19 +690,19 @@
           <div style="margin-top:28px;border-top:1px solid var(--rule);padding-top:22px">
             <h3>Newsletter</h3>
             <p style="margin-bottom:14px">Get updates on new calls for submissions and published work.</p>
-            <div style="display:flex"><input type="email" placeholder="your@email.com" style="flex:1;padding:11px 14px;border:1.5px solid var(--rule);border-right:none;font-size:14px;font-family:inherit;outline:none;background:#fff" /><button class="btn btn-ink" style="padding:11px 20px;font-size:12.5px" onclick="alert('Thank you for subscribing!')">Subscribe</button></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex"><input type="email" id="nl-email" placeholder="your@email.com" style="flex:1;padding:11px 14px;border:1.5px solid var(--rule);border-right:none;font-size:14px;font-family:inherit;outline:none;background:#fff" /><button class="btn btn-ink" id="nl-btn" style="padding:11px 20px;font-size:12.5px" onclick="sendNewsletter()">Subscribe</button></div><div id="nl-status" style="display:none;padding:8px 12px;font-size:13px"></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </div>
-
+ 
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div class="fbrand"><img src="logo.jpeg" alt="The Kural" /><p>The Kural is a platform for writing that travels beyond academic spaces — bringing sociological knowledge into the commons.</p></div>
+      <div class="fbrand"><img src="logo.jpeg" alt="The Kural" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-family:EB Garamond,serif;font-size:20px;font-weight:700;color:#fff;display:block;margin-bottom:14px\'>The Kural</span>')" /><p>The Kural is a platform for writing that travels beyond academic spaces — bringing sociological knowledge into the commons.</p></div>
       <div class="fcol2"><h5>Explore</h5><a onclick="sp('home')">Home</a><a onclick="sp('explore')">Archive</a><a onclick="sp('discipline')">The Discipline</a><a onclick="sp('writing-room')">Writing Room</a></div>
       <div class="fcol2"><h5>Contribute</h5><a onclick="sp('contribute')">Seeing Society</a><a onclick="sp('contribute')">Analyses &amp; Interventions</a><a onclick="sp('contribute')">Criticulture</a></div>
       <div class="fcol2"><h5>About</h5><a onclick="sp('about')">About The Kural</a><a onclick="sp('connect')">Contact Us</a><a href="mailto:info@thekural.in">info@thekural.in</a><a onclick="ol()">Team Login</a></div>
@@ -679,11 +710,12 @@
     <div class="fbot"><span>© 2026 The Kural · Living Sociology Lab · All rights reserved</span><span>Voices &amp; Perceptions</span></div>
   </div>
 </footer>
-
+ 
 <!-- LOGIN MODAL -->
 <div class="ov" id="lov"><div class="modal"><button class="mx" onclick="cl()">×</button><h2>Team Login</h2><p class="msub">Editorial dashboard access</p><div class="lerr" id="le">Incorrect credentials. Contact info@thekural.in for access.</div><div class="lok" id="lk">Welcome back! Login successful.</div><div class="fg" style="margin-bottom:14px"><label>Email</label><input type="email" id="le2" placeholder="team@thekural.in" /></div><div class="fg" style="margin-bottom:22px"><label>Password</label><input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')dl()" /></div><button class="btn btn-ink" style="width:100%;justify-content:center" onclick="dl()">Sign In →</button><p class="mfoot">For access, contact <a href="mailto:info@thekural.in">info@thekural.in</a></p></div></div>
-
+ 
 <script>
+// ─── NAVIGATION ───────────────────────────────────────────────
 function sp(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('[data-p]').forEach(a=>a.classList.remove('active'));
@@ -697,23 +729,111 @@ function sp(id){
 }
 function tn(){document.getElementById('mnav').classList.toggle('open')}
 window.addEventListener('scroll',()=>{document.getElementById('mast').classList.toggle('sh',window.scrollY>8)});
+ 
+// ─── LOGIN MODAL ───────────────────────────────────────────────
+// ⚠️ IMPORTANT: Hardcoded credentials have been removed for security.
+// For a real login system you need a backend (e.g. Firebase Auth, Supabase, or your own API).
+// The form below sends credentials to your own API endpoint.
+// Replace '/api/login' with your actual auth endpoint.
 function ol(){document.getElementById('lov').classList.add('open')}
-function cl(){document.getElementById('lov').classList.remove('open');document.getElementById('le').style.display='none';document.getElementById('lk').style.display='none';document.getElementById('le2').value='';document.getElementById('lp').value=''}
+function cl(){
+  document.getElementById('lov').classList.remove('open');
+  document.getElementById('le').style.display='none';
+  document.getElementById('lk').style.display='none';
+  document.getElementById('le2').value='';
+  document.getElementById('lp').value='';
+}
 document.getElementById('lov').addEventListener('click',function(e){if(e.target===this)cl()});
-function dl(){
+async function dl(){
   const e=document.getElementById('le2').value.trim();
   const p=document.getElementById('lp').value;
   const er=document.getElementById('le'),ok=document.getElementById('lk');
   er.style.display='none';ok.style.display='none';
   if(!e||!p){er.textContent='Please enter both email and password.';er.style.display='block';return;}
-  if(e==='team@thekural.in'&&p==='kural2026'){ok.style.display='block';setTimeout(cl,1600);}
-  else{er.style.display='block';}
+  // TODO: Replace this fetch with your actual authentication endpoint.
+  // Example using Firebase, Supabase, or your own backend:
+  // const res = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:e,password:p}) });
+  // const data = await res.json();
+  // if(data.success){ ok.style.display='block'; setTimeout(cl,1600); }
+  // else { er.textContent='Incorrect credentials.'; er.style.display='block'; }
+  er.textContent='Login is not yet configured. Please contact info@thekural.in for access.';
+  er.style.display='block';
 }
+ 
+// ─── CONTACT FORM (EmailJS) ────────────────────────────────────
+// Setup: https://www.emailjs.com/
+// 1. Create a free account at emailjs.com
+// 2. Add an Email Service (Gmail, Outlook, etc.)
+// 3. Create an Email Template — use variables: {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+// 4. Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' below with your actual IDs
+// 5. Replace 'YOUR_PUBLIC_KEY' in the <head> with your EmailJS public key
+async function sendContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const subject=document.getElementById('cf-subject').value.trim();
+  const msg=document.getElementById('cf-msg').value.trim();
+  const status=document.getElementById('cf-status');
+  const btn=document.getElementById('cf-btn');
+  if(!name||!email||!msg){
+    status.textContent='Please fill in your name, email, and message.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:10px 14px;font-size:13px';
+    return;
+  }
+  btn.textContent='Sending…';btn.disabled=true;
+  try{
+    await emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{
+      from_name:name, from_email:email, subject:subject||'Enquiry', message:msg,
+      to_email:'info@thekural.in'
+    });
+    status.textContent='Thank you — we will respond within 5 working days.';
+    status.style.cssText='display:block;background:#e8f5e9;color:#1b5e20;padding:10px 14px;font-size:13px';
+    document.getElementById('cf-name').value='';
+    document.getElementById('cf-email').value='';
+    document.getElementById('cf-subject').value='';
+    document.getElementById('cf-msg').value='';
+  }catch(err){
+    status.textContent='Something went wrong. Please email us directly at info@thekural.in';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:10px 14px;font-size:13px';
+  }
+  btn.textContent='Send Message →';btn.disabled=false;
+}
+ 
+// ─── NEWSLETTER (EmailJS) ──────────────────────────────────────
+// Uses a separate EmailJS template for newsletter signups.
+// Create a template with variable: {{subscriber_email}}
+// Replace 'YOUR_NEWSLETTER_TEMPLATE_ID' below.
+async function sendNewsletter(){
+  const email=document.getElementById('nl-email').value.trim();
+  const status=document.getElementById('nl-status');
+  const btn=document.getElementById('nl-btn');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.textContent='Please enter a valid email address.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:8px 12px;font-size:13px';
+    return;
+  }
+  btn.textContent='…';btn.disabled=true;
+  try{
+    await emailjs.send('YOUR_SERVICE_ID','YOUR_NEWSLETTER_TEMPLATE_ID',{
+      subscriber_email:email, to_email:'info@thekural.in'
+    });
+    status.textContent='✓ Subscribed! You\'ll hear from us soon.';
+    status.style.cssText='display:block;background:#e8f5e9;color:#1b5e20;padding:8px 12px;font-size:13px';
+    document.getElementById('nl-email').value='';
+  }catch(err){
+    status.textContent='Something went wrong. Please try again.';
+    status.style.cssText='display:block;background:#fdecea;color:#b71c1c;padding:8px 12px;font-size:13px';
+  }
+  btn.textContent='Subscribe';btn.disabled=false;
+}
+ 
+// ─── MISC UI ───────────────────────────────────────────────────
 function ft(btn,gid){document.getElementById(gid).querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
 function sv(m,btn){btn.parentElement.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');['obs','ins','pho'].forEach(x=>{const el=document.getElementById('v-'+x);if(el)el.style.display=x===m?'block':'none';});}
 function ds(){const q=document.getElementById('si').value.trim();if(q)alert('Search for "'+q+'" — full search coming soon.');}
 function ct(tab,id){document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.cpanel').forEach(p=>p.classList.remove('on'));tab.classList.add('on');const el=document.getElementById('cp-'+id);if(el)el.classList.add('on');}
 function ta(head){head.closest('.ai').classList.toggle('open')}
+ 
+// ─── CONSTELLATION CANVAS ─────────────────────────────────────
 function ic(id){
   const canvas=document.getElementById(id);
   if(!canvas||canvas._r)return;
